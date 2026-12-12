@@ -51,6 +51,11 @@ jobs:
       - name: Install Pipenv
         run: pip install pipenv
 
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential python3-dev
+
       - name: Install dependencies
         run: pipenv install
 
