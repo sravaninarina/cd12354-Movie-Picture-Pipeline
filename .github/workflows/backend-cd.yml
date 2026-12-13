@@ -1,4 +1,4 @@
-name: Backend CD
+name: Backend Continuous Deployment
 
 on:
   push:
@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - 'starter/backend/**'
+      - '.github/workflows/backend-cd.yml'
 
   workflow_dispatch:
 
@@ -137,13 +138,18 @@ jobs:
             --name "$EKS_CLUSTER" \
             --region "$AWS_REGION"
 
-      
-
       - name: Deploy to Kubernetes
         working-directory: starter/backend/k8s
         env:
           IMAGE: ${{ needs.build.outputs.image }}
         run: |
           kubectl kustomize . > /tmp/backend-manifests.yaml
-          sed -i "s|backend:latest|$IMAGE|g" /tmp/backend-manifests.yaml
+
+          sed -i "s|image: backend$|image: $IMAGE|g" /tmp/backend-manifests.yaml
+
+          if ! grep -Fq "image: $IMAGE" /tmp/backend-manifests.yaml; then
+            echo "ERROR: Backend image replacement failed"
+            exit 1
+          fi
+
           kubectl apply -f /tmp/backend-manifests.yaml
