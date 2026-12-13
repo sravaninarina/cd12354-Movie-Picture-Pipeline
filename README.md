@@ -410,3 +410,19 @@ kustomize build | kubectl apply -f -
 ## License
 
 [License](LICENSE.md)
+
+#Project details
+Deployment Verification
+CI/CD Status
+Frontend CI: Passed
+Backend CI: Passed
+Frontend CD: Passed
+Backend CD: Passed
+Live Application URLs
+Frontend: http://a64d1d6ceee0c48309d1be6dd78d5d18-1786761932.us-east-1.elb.amazonaws.com
+
+Backend: http://aba5ba8ebb7aa4833a97c6e869a05493-72926349.us-east-1.elb.amazonaws.com/movies
+
+Screenshots uploaded in submission-screenshots folder
+
+
