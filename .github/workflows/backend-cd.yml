@@ -137,17 +137,13 @@ jobs:
             --name "$EKS_CLUSTER" \
             --region "$AWS_REGION"
 
-      - name: Install Kustomize
-        run: |
-          curl -fsSLo install_kustomize.sh \
-            https://raw.githubusercontent.com/kubernetes-sigs/kustomize/master/hack/install_kustomize.sh
-          bash install_kustomize.sh
-          sudo mv kustomize /usr/local/bin/kustomize
+      
 
       - name: Deploy to Kubernetes
         working-directory: starter/backend/k8s
         env:
           IMAGE: ${{ needs.build.outputs.image }}
         run: |
-          kustomize edit set image backend="$IMAGE"
-          kustomize build . | kubectl apply -f -
+          kubectl kustomize . > /tmp/backend-manifests.yaml
+          sed -i "s|backend:latest|$IMAGE|g" /tmp/backend-manifests.yaml
+          kubectl apply -f /tmp/backend-manifests.yaml
