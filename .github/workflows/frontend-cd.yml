@@ -17,7 +17,7 @@ env:
   AWS_REGION: us-east-1
   EKS_CLUSTER: cluster
   ECR_REPOSITORY: frontend
-  REACT_APP_MOVIE_API_URL: http://ae8ceb717282241fb90caf6c1f9c7314-1368320610.us-east-1.elb.amazonaws.com
+  REACT_APP_MOVIE_API_URL: http://aba5ba8ebb7aa4833a97c6e869a05493-72926349.us-east-1.elb.amazonaws.com
 
 jobs:
   lint:
